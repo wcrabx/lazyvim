@@ -1,39 +1,40 @@
 return {
   {
-    dir = "~/Projects/nvim/plugins/floatty.nvim",
-    event = "VeryLazy", -- Load plugin on VeryLazy event for LazyVim
+    dir = vim.fn.stdpath("config") .. "/lua/user",
+    name = "floatty",
+    event = "VeryLazy",
     keys = {
       {
         "<leader>hp",
         function()
-          require("floatty").run_python()
+          require("user.floatty").run_python()
         end,
         desc = "Run Floatty Python",
       },
       {
         "<leader>hh",
         function()
-          require("floatty").test()
+          require("user.floatty").test()
         end,
         desc = "Run Floatty Test",
       },
       {
         "<leader>ht",
         function()
-          require("floatty").toggle_terminal()
+          require("user.floatty").toggle_terminal()
         end,
         desc = "Toggle Floatty Terminal",
       },
       {
         "<leader>hc",
         function()
-          require("floatty").create_terminal()
+          require("user.floatty").create_terminal()
         end,
         desc = "Create Floatty Terminal",
       },
     },
     config = function()
-      require("floatty")
+      require("user.floatty")
       vim.api.nvim_create_user_command("FloattyTest", function()
         Floatty.test()
       end, { desc = "Run Floatty test" })
